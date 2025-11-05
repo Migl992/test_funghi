@@ -3556,7 +3556,7 @@ var questions = [
       "B le lamelle gialle o rosate",
       "C la carne fibrosa"
   ],
-  answer: 1,
+  answer: 0,
   explanation: "A la carne di sapore mite"
 },
 {
@@ -16409,3 +16409,4 @@ image: 'img/Inocybe_fastigiata_10.jpg',
     });
 
     displayQuestion(questions[currentQuestionIndex]);
+
