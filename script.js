@@ -668,7 +668,7 @@ var questions = [
 {
   id: "B42",
   question: "Agaricus xanthodermus:",
-  options: ["A ha la carne bianca con odore di mandorle", "B ha la carne bianca virante al giallo su tutte le superfici esterne e più intensamente alla base del gambo dove presenta anche un forte", "odore di inchiostro", "C ha la carne bianca virante al rosso con odore trascurabile"],
+  options: ["A ha la carne bianca con odore di mandorle", "B ha la carne bianca virante al giallo su tutte le superfici esterne e più intensamente alla base del gambo dove presenta anche un forte odore di inchiostro", "C ha la carne bianca virante al rosso con odore trascurabile"],
   answer: 1,
   explanation: "B ha la carne bianca virante al giallo su tutte le superfici esterne e più intensamente alla base del gambo dove presenta anche un forte odore di inchiostro",
 },
@@ -788,8 +788,8 @@ var questions = [
   id: "B59",
   question: " I funghi del genere Cortinarius li possiamo trovare in:",
   options: ["A boschi di conifere e latifoglie", "B prati perenni", "C in prossimità di pascoli"],
-  answer: 2,
-  explanation: "C in prossimità di pascoli",
+  answer: 0,
+  explanation: "A boschi di conifere e latifoglie",
 },
 {
   id: "B60",
@@ -1376,7 +1376,7 @@ var questions = [
   id: "D20",
   question: "E' vietato raccogliere i funghi nelle aree urbane e a verde pubblico:",
   options: ["A. no è sempre consentito", "B. si", "C. solo se non sono boschi"],
-  answer: 0,
+  answer: 1,
   explanation: "B. si",
 },
 {
@@ -16409,4 +16409,5 @@ image: 'img/Inocybe_fastigiata_10.jpg',
     });
 
     displayQuestion(questions[currentQuestionIndex]);
+
 
