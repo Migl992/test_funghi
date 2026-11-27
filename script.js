@@ -6238,7 +6238,7 @@ options: [
     '22 - Tricholoma_pardinum',
     '23 - Tricholoma_sulphureum'
   ],
-  answer: -1,
+  answer: 5,
   explanation: 'Entolona_sinuatum'
 },
 {
@@ -12579,7 +12579,7 @@ image: 'img/Inocybe_fastigiata_10.jpg',
     '49 - Xerocomus_dryophylus',
     '50 - Xerocomus_subtomentosus'
   ],
-  answer: 47,
+  answer: 22,
   explanation: 'Hydnum_rufescens'
 },
 {
@@ -16117,7 +16117,7 @@ image: 'img/Inocybe_fastigiata_10.jpg',
     '48 - Xerocomus_dryophylus',
     '49 - Xerocomus_subtomentosus'
   ],
-  answer: 48,
+  answer: 47,
   explanation: 'Xerocomus_dryophilus'
 },
 {
@@ -16175,7 +16175,7 @@ image: 'img/Inocybe_fastigiata_10.jpg',
     '48 - Xerocomus_dryophylus',
     '49 - Xerocomus_subtomentosus'
   ],
-  answer: 48,
+  answer: 47,
   explanation: 'Xerocomus_dryophylus'
 },
 {
@@ -16233,7 +16233,7 @@ image: 'img/Inocybe_fastigiata_10.jpg',
     '48 - Xerocomus_dryophylus',
     '49 - Xerocomus_subtomentosus'
   ],
-  answer: 49,
+  answer: 48,
   explanation: 'Xerocomus_subtomentosus'
 }
 
@@ -16246,168 +16246,3 @@ image: 'img/Inocybe_fastigiata_10.jpg',
 
     // Add more questions here... testetstes
 ];
-//for testing purpose - image
-//questions = questions.filter(question => question.image);
-//////
-    var totalQuestions = questions.length;
-    // Function to shuffle an array using the Fisher-Yates algorithm
-    function shuffleArray(array) {
-      for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-      }
-    }
-
-    // Shuffle the questions array to randomize the order
-    shuffleArray(questions);
-
-    var currentQuestionIndex = 0;
-    var correctResponses = 0;
-    var incorrectResponses = 0;
-
-    var totalQuestionsElement = document.getElementById("total-questions");
-
-    var questionContainer = document.getElementById("question-container");
-    var questionElement = document.getElementById("question");
-    var optionsElement = document.getElementById("options");
-    var submitButton = document.getElementById("submit-btn");
-
-    var feedbackContainer = document.getElementById("feedback-container");
-    var feedbackElement = document.getElementById("feedback");
-    var explanationElement = document.getElementById("explanation");
-    var nextButton = document.getElementById("next-btn");
-
-    var scoreContainer = document.getElementById("score-container");
-    var correctResponsesElement = document.getElementById("correct-responses");
-    var incorrectResponsesElement = document.getElementById("incorrect-responses");
-
-    
-    function displayQuestion(question) {
-      questionElement.textContent = question.question;
-      totalQuestionsElement.textContent = totalQuestions;
-  
-      optionsElement.innerHTML = "";
-  
-      // Remove the existing image if it exists
-      var existingImage = questionContainer.querySelector("img");
-      if (existingImage) {
-          questionContainer.removeChild(existingImage);
-      }
-  
-      // Display the image if it exists
-      if (question.image) {
-          var img = document.createElement("img");
-          img.src = question.image;
-          img.alt = "Question Image";
-          img.width = 200; // You can adjust the width as needed
-          questionContainer.appendChild(img);
-  
-          // Create and populate the dropdown menu
-          var dropdown = document.createElement("select");
-          dropdown.id = "fungi-dropdown"; // Add an ID for easier reference later
-          question.options.forEach(function(option, index) {
-              var optionElement = document.createElement("option");
-              optionElement.value = index;
-              optionElement.textContent = option;
-              dropdown.appendChild(optionElement);
-          });
-          optionsElement.appendChild(dropdown);
-      }    else {
-        for (var i = 0; i < question.options.length; i++) {
-            var li = document.createElement("li");
-            var label = document.createElement("label");
-            var input = document.createElement("input");
-            input.type = "radio";
-            input.name = "option";
-            input.value = i;
-
-            label.appendChild(input);
-            label.appendChild(document.createTextNode(question.options[i]));
-            li.appendChild(label);
-
-            // Add click event listener to the list item
-            li.addEventListener("click", function(e) {
-                var innerInput = e.currentTarget.querySelector("input");
-                if (e.target !== innerInput) {
-                    innerInput.click();
-                }
-
-                // Remove the selected-option class from all list items
-                var allListItems = optionsElement.querySelectorAll("li");
-                allListItems.forEach(function(item) {
-                    item.classList.remove("selected-option");
-                });
-
-                // Add the selected-option class to the clicked list item
-                e.currentTarget.classList.add("selected-option");
-            });
-
-            optionsElement.appendChild(li);
-        }
-    }
-}
-
-  
-
-    function validateAnswer(selectedAnswer, correctAnswer) {
-      selectedAnswer = parseInt(selectedAnswer); // Parse selected answer as an integer
-      if (selectedAnswer === correctAnswer) {
-        correctResponses++;
-        feedbackElement.textContent = "Corretto!";
-        feedbackElement.style.color = "green";
-        explanationElement.textContent = "";
-        return true;
-      } else {
-        incorrectResponses++;
-        feedbackElement.textContent = "Sbagliato!";
-        feedbackElement.style.color = "red";
-        explanationElement.textContent = "Risposta esatta: " + questions[currentQuestionIndex].explanation;
-        return false;
-      }
-    }
-
-    function updateScore() {
-      correctResponsesElement.textContent = "Corretto: " + correctResponses;
-      incorrectResponsesElement.textContent = "Sbagliato: " + incorrectResponses;
-    }
-
-    function showFeedback() {
-      questionContainer.style.display = "none";
-      feedbackContainer.style.display = "block";
-      updateScore();
-    }
-
-    function showNextQuestion() {
-      currentQuestionIndex++;
-      if (currentQuestionIndex < questions.length) {
-        displayQuestion(questions[currentQuestionIndex]);
-        questionContainer.style.display = "block";
-        feedbackContainer.style.display = "none";
-      } else {
-        // All questions answered
-        questionContainer.style.display = "none";
-        feedbackContainer.style.display = "none";
-        scoreContainer.style.display = "block";
-      }
-    }
-
-    submitButton.addEventListener("click", function() {
-      var selectedAnswer;
-      if (questions[currentQuestionIndex].image) {
-          // If there's an image, get the selected value from the dropdown
-          selectedAnswer = document.getElementById("fungi-dropdown").value;
-      } else {
-          // Otherwise, get the selected radio button value
-          selectedAnswer = document.querySelector('input[name="option"]:checked').value;
-      }
-      var isCorrect = validateAnswer(selectedAnswer, questions[currentQuestionIndex].answer);
-      showFeedback();
-    });
-
-    nextButton.addEventListener("click", function() {
-      showNextQuestion();
-    });
-
-    displayQuestion(questions[currentQuestionIndex]);
-
-
